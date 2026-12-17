@@ -27,4 +27,5 @@ vendor/
 
 # Customizations
 archive/app/credentials.cfg
+.cloudflare/
 .wrangler/
