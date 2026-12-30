@@ -2,8 +2,8 @@ import { generateHaikuForAddress } from '../src/index'
 
 // Cloudflare Workers entry point, mounted on the frontiernerds.com zone at
 // /api/haiku-laureate*, with build info at /api/haiku-laureate/version.json.
-// Requests to any other path under the route fall through to the next handler
-// for the zone.
+// Any other path under the route gets a 404, since the zone has no origin server
+// to pass requests on to.
 
 // Defined in vite.config.ts
 declare const VERSION_INFO: unknown
@@ -22,7 +22,7 @@ const worker = {
 		}
 
 		if (url.pathname !== '/api/haiku-laureate') {
-			return fetch(request)
+			return new Response('Not found', { status: 404 })
 		}
 
 		const response: Record<string, unknown> = {}
