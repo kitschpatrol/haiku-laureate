@@ -1,8 +1,12 @@
 import { generateHaikuForAddress } from '../src/index'
 
 // Cloudflare Workers entry point, mounted on the frontiernerds.com zone at
-// /api/haiku-laureate*. Requests to any other path under the route fall
-// through to the next handler for the zone.
+// /api/haiku-laureate*, with build info at /api/haiku-laureate/version.json.
+// Requests to any other path under the route fall through to the next handler
+// for the zone.
+
+// Defined in vite.config.ts
+declare const VERSION_INFO: unknown
 
 type Env = {
 	// eslint-disable-next-line ts/naming-convention
@@ -12,6 +16,10 @@ type Env = {
 const worker = {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		const url = new URL(request.url)
+
+		if (url.pathname === '/api/haiku-laureate/version.json') {
+			return Response.json(VERSION_INFO, { headers: { 'cache-control': 'no-store' } })
+		}
 
 		if (url.pathname !== '/api/haiku-laureate') {
 			return fetch(request)

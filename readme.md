@@ -45,6 +45,8 @@ Response:
 }
 ```
 
+The deployed Worker reports version info at `https://frontiernerds.com/api/haiku-laureate/version.json`.
+
 ### As a module
 
 _This package is not published to NPM, so module resolution is up to the user._
