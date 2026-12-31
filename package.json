@@ -1,6 +1,6 @@
 {
 	"name": "haiku-laureate",
-	"version": "1.0.5",
+	"version": "1.0.6",
 	"private": true,
 	"description": "A geolocated haiku generator.",
 	"keywords": [
